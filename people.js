@@ -1,0 +1,6 @@
+const people = ['john', 'suhani', 'mario'];
+const ages = [20,30,45]
+console.log(people);
+module.exports  = {
+    people, ages
+};
