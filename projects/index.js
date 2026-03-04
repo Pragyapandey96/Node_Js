@@ -7,6 +7,26 @@ const PORT = 8000;
 // Middleware
 app.use(express.urlencoded({extended: false}));
 
+app.use((req, res, next) => {
+    console.log("Hello from Middleware");
+    // return res.json({msg: "Hello from Middleware"});
+     // req.myName = "John Doe";
+
+     next();
+});
+
+
+app.use((req, res, next) => {
+   // console.log("Hello from Middleware 2");
+    // return res.end("Hey");
+
+    fs.appendFile("log.txt", `\n ${Date.now()}: ${req.ip}: ${req.method}: ${req.path} `, (err, data) => {
+ next();
+    });
+
+   // next();
+});
+
 // Routes
 app.get("/users", (req, res) => {
     const html = `
