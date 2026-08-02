@@ -3,6 +3,7 @@ const fs = require('fs');
 const _ = require('lodash');
 
 const server = http.createServer((req, res) => {
+    const  PORT = 5000
 //console.log(req.url, req.method);
 
 // lodash
@@ -54,6 +55,6 @@ fs.readFile(path, (err,data) =>{
 
 });
 
-server.listen(3000, 'localhost', () => {
+server.listen(PORT, 'localhost', () => {
     console.log('listening for requests on port 3000');
 })
